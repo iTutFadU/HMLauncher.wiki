@@ -4,7 +4,7 @@ To import Jua add
 ```lua
 require "jua"
 ```
-at the top of your plugin. This will create a global variable called `jua` that contains [all the essential functions and values of Jua](#The_`jua`_table).
+at the top of your plugin. This will create a global variable called `jua` that contains [all the essential functions and values of Jua](#the-jua-table).
 ## Jua values
 Jua values can store `null`, instances (objects and arrays), primitive values, methods, and classes.
 ### Jua classes
@@ -17,7 +17,7 @@ Any class can be indexed with:
 - `array` to get the array class of that class (`C[]`),
 - `component` if it's an array class to get the component type,
 - `cast` to get a function that tries to cast the value passed in to that class,
-- `subclass` to create a [subclass](#Subclasses) if it's not an array class.
+- `subclass` to create a [subclass](#subclasses) if it's not an array class.
 
 Primitive types can only be indexed with `class`, `array`, and `cast`. `void` can only be indexed with `class`.
 ### Jua instances and primitive values
