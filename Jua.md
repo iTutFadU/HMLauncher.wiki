@@ -30,7 +30,7 @@ Any instance can be indexed with:
 - `class` to get the Jua class of this value,
 - `lua` to try converting this value to a Lua value.
 
-Any array can be indexed with a number to get the element at that position **(0 indexed!)**.
+Any array can be indexed with a number to get the element at that position **(0-indexed!)**.
 
 Primitive values can only be indexed with `class` and `lua`.
 ### Jua methods
@@ -73,3 +73,52 @@ The global `jua` table created by importing the library contains:
 - `luavalue` function to get the value as Jua instance of `LuaValue`
 - `luavarargs` function to get the values (varargs) as Jua instance of `Varargs`
 - `class` function to get a Jua class by its fully-qualified name
+## Subclasses
+To create a subclass use `<class>.subclass(<implementation>, <interfaces...>)` where `<class>` is the super class of the newly created class, `<implementation>` is a table that contains functions to override, and `<interfaces...>` is varargs of interfaces this class implements.
+
+To create an implementation of a single interface (i.e. `Runnable`) use `Object.subclass(<implementation>, <interface>)`:
+```lua
+printsHelloWorld = jua.class("java.lang.Object").subclass({
+    run = function(self)
+        print "Hello, World!";
+    end
+}, jua.class "java.lang.Runnable");
+
+printsHelloWorld.l_run();
+```
+Every method override takes in `self` as the first argument and all of method's arguments passed in. If the method is static, `self` would be `jua.null`.
+## Conversion
+### Lua values to Jua values
+Jua can implicitly convert Lua values to Jua values:
+- `nil` is converted to `jua.null`,
+- `boolean` is converted to `jua.boolean`,
+- any integer is converted to `jua.int`,
+- any other `number` is converted to `jua.double`,
+- `string` is converted to `jua.class "java.lang.String"`,
+- `userdata` if it is a Jua value stays the same.
+
+All the other values cannot be converted, and an error is thrown.
+
+Primitive types do not convert Lua values to Jua values implicitly but convert them to the primitive type.
+### Jua values to Lua values
+When you index any Jua instance or primitive value, Jua tries to convert it to a Lua value:
+- `null` is converted to `nil`,
+- all the numbers and their wrappers are converted to `number`s,
+- `boolean` is converted to `boolean`,
+- `char` is converted to a `string` with this character (you can use `jua.int(<jua_char>).lua` to convert `<jua_char>` to a `number`,
+- `String` is converted to `string`,
+- `LuaValue` is converted to the stored value,
+- arrays are converted to `table`s with converted values.
+
+Jua cannot convert instances of other classes to Lua values and will throw an error.
+## Operators
+### On classes
+You can call any Jua class to call its constructor. You can also index any Jua class with a table to get a typed constructor.
+### On methods
+You can call any Jua method and you can index untyped Jua methods with a table to get a typed method.
+### On instances and primitive values
+You cannot use arithmetic operators on numbers yet, they will be added later.
+
+You can you the length (`#`) operator on an array to get its length and you can use the concatenation (`..`) operator to convert any Jua value into a Lua string and concatenate with any other Jua value or Lua string. You can also index any array with a Lua integer to get the value at that index **(0-indexed!)**.
+## Access
+By using regular Jua you can only access **public** classes, methods, and fields. But by using reflection you can access classes, methods, and fields with default (package) access but only inside `org.hyphenmagnet.jua` package.
