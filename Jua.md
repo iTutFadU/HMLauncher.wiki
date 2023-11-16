@@ -124,6 +124,6 @@ You can call any Jua method and you can index untyped Jua methods with a table t
 
 You can you the length (`#`) operator on an array to get its length and you can use the concatenation (`..`) operator to convert any Jua value into a Lua string and concatenate with any other Jua value or Lua string. You can also index any array with a Lua integer to get the value at that index **(0-indexed!)**.
 
-The equal (`==`) and not equal (`~=`) operators return `true` if the objects are **the same**, and `false` otherwise.
+The equal (`==`) operator returns `true` if the objects are **the same**, and `false` otherwise.
 ## Access
 By using regular Jua you can only access **public** classes, methods, and fields. By using reflection you can access classes, methods, and fields with **default (package)** access *but only inside `org.hyphenmagnet.jua` package*.
