@@ -1,11 +1,10 @@
 # Jua is a built-in library for accessing Java from Lua
-
 ## Getting started
 To import Jua add
 ```lua
 require "jua"
 ```
-at the top of your plugin. This will create a global variable called `jua` that contains all the essential functions and values of Jua.
+at the top of your plugin. This will create a global variable called `jua` that contains [all the essential functions and values of Jua](#The_`jua`_table).
 ## Jua values
 Jua values can store `null`, instances (objects and arrays), primitive values, methods, and classes.
 ### Jua classes
@@ -86,7 +85,9 @@ printsHelloWorld = jua.class("java.lang.Object").subclass({
 
 printsHelloWorld.l_run();
 ```
-Every method override takes in `self` as the first argument and all of method's arguments passed in. If the method is static, `self` would be `jua.null`.
+Every method override takes in `self` (`this`) as the first argument and all of method's arguments after it. If the method is static, **`self` would be `jua.null`**.
+
+Constructors of the subclass are the same as its super class.
 ## Conversion
 ### Lua values to Jua values
 Jua can implicitly convert Lua values to Jua values:
@@ -111,16 +112,18 @@ When you index any Jua instance or primitive value, Jua tries to convert it to a
 - arrays are converted to `table`s with converted values.
 
 Jua cannot convert instances of other classes to Lua values and will throw an error.
+### Untyped methods
+When you call an untyped method, Jua tries to find a method with the same name, same number of arguments and the exact same types (`null` has type `Object`). If you use subclasses, wrappers (or do not use them), you can cast all of arguments to correct types or make the method typed so Jua can find it.
 ## Operators
 ### On classes
 You can call any Jua class to call its constructor. You can also index any Jua class with a table to get a typed constructor.
 ### On methods
 You can call any Jua method and you can index untyped Jua methods with a table to get a typed method.
 ### On instances and primitive values
-You cannot use arithmetic operators on numbers yet, they will be added later.
+> You cannot use arithmetic operators on numbers yet, they will be added later.
 
 You can you the length (`#`) operator on an array to get its length and you can use the concatenation (`..`) operator to convert any Jua value into a Lua string and concatenate with any other Jua value or Lua string. You can also index any array with a Lua integer to get the value at that index **(0-indexed!)**.
 
-The equal (`==`) and not equal (`~=`) operators return `true` if the objects are the same, and `false` otherwise.
+The equal (`==`) and not equal (`~=`) operators return `true` if the objects are **the same**, and `false` otherwise.
 ## Access
-By using regular Jua you can only access **public** classes, methods, and fields. But by using reflection you can access classes, methods, and fields with default (package) access but only inside `org.hyphenmagnet.jua` package.
+By using regular Jua you can only access **public** classes, methods, and fields. By using reflection you can access classes, methods, and fields with **default (package)** access *but only inside `org.hyphenmagnet.jua` package*.
